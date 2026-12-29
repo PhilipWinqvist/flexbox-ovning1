@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Grid Parkeringshus (2D)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #121827;
+      font-family: Arial, sans-serif;
+      color: #a855f7;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    /* Krav 1: exakt 3 kolumner och 3 rader */
+    .garage {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 16px;
+      background: #1e2a3d;
+      border: 2px solid #4a5a70;
+      border-radius: 12px;
+
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      grid-template-rows: repeat(3, 100px);
+      gap: 12px;
+    }
+
+    .spot {
+      background: #2c3a52;
+      border: 2px solid #7a8aa5;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 36px;
+    }
+
+    /* Krav 2: den mittersta kolumnen är körbanan, över alla tre raderna */
+    .road {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      background: #121827;
+      border-left: 4px dotted #ffffff;
+      border-right: 4px dotted #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #4fb3ff;
+    }
+
+    /* Krav 3: bilarna placeras på specifika platser med grid-column och grid-row */
+    .car1 { grid-column: 1; grid-row: 1; }
+    .car2 { grid-column: 1; grid-row: 2; }
+    .car3 { grid-column: 1; grid-row: 3; }
+    .car4 { grid-column: 3; grid-row: 1; }
+
+    /* Krav 4: limousinen tar två rutor på höjden med span, och kraschar inte i körbanan */
+    .vip-limo {
+      grid-column: 3;
+      grid-row: 2 / span 2;
+      background: #3b0f6b;
+      border-color: #a855f7;
+    }
+  </style>
+</head>
+<body>
+  <h1>CSS Grid Parkeringshus (2D)</h1>
+
+  <div class="garage">
+    <div class="spot car1">🚗</div>
+    <div class="spot car2">🚙</div>
+    <div class="spot car3">🚌</div>
+
+    <div class="road">↓ INFART / KÖRBANA ↑</div>
+
+    <div class="spot car4">🚕</div>
+    <div class="spot vip-limo">🚐</div>
+  </div>
+</body>
+</html>
